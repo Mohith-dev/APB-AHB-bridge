@@ -1,0 +1,23 @@
+Every IP block has three registers 
+1.Control 
+these are memory mapped registers whose bits directly control the behavior and modes of the ip,such as enabling blocks or operatoins 
+
+2. Data
+these are not in the usual sense like to store data , writing into a data register can be like 
+-> pushing data into fifo 
+-> feeding the data into a logic pipeline 
+-> or feeding teh data to a shift register 
+
+what i am trying to say is that data register is often connected to one of such components
+
+3. Status 
+
+expose the internal state of the ip 
+
+------------------------------------------------------------------------------------------------------
+
+Alignment means that start address of a transfer must be a multiple of transfer size in bytes
+
+Base address % size of address range == 0
+to find the local offset you do the same above thing and hte remainder is your offset 
+
