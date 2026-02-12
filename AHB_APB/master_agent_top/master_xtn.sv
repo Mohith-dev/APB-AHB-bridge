@@ -1,7 +1,7 @@
 
-class master_xtn extends uvm_sequence_item;
+class master_txn extends uvm_sequence_item;
 
-`uvm_object_utils(master_xtn)
+`uvm_object_utils(master_txn)
 
 rand bit[31:0] HADDR;
 rand bit[31:0] HWDATA;
@@ -34,10 +34,10 @@ constraint valid_length{HBURST ==1 -> HADDR%1024 +(HLENGTH)*(2**HSIZE)<=1023;
 			HBURST ==6 -> HLENGTH == 16;
 			HBURST ==7 -> HLENGTH == 16;}
 
-extern function new (string name = "master_xtn");
+extern function new (string name = "master_txn");
 
 endclass
 
-function master_xtn::new(string name = "master_xtn");
+function master_txn::new(string name = "master_txn");
 super.new(name);
 endfunction
