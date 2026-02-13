@@ -19,10 +19,36 @@ interface master_if (
 
 	clocking drv_cb@(posedge clk);
 		default input #1 output #0;
-		
-
+		output HRESETn;
+		output HTRANs;
+		output HWRITE;
+		output HWDATA;
+		output HADDR;
+		output HSIZE;
+		input HREADYout;
+		input HRDATA;
+		output HSELAPBif;
+		output HREADYin;
 	endclocking
 
+	clocking mon_cb@(posedge clk);
+		default input #1 output #0;
+	input HRESETn;
+		input HTRANs;
+		input HWRITE;
+		input HSELAPBif;
+		input HREADYin;
+		input HREADYout;
+		input HRESP;
+		input HWDATA;
+		input HRDATA;
+		input HADDR;
+		input HSIZE;
+	endclocking
+
+modport DRV_MP(clocking drv_cb);
+
+modport MON_MP(clocking mon_cb);
 
 
 endinterface
